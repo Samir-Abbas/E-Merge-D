@@ -21,28 +21,51 @@ E-merge-D is available as both a web application and an Electron-based Windows d
 - Spreadsheet importing and recipient data validation
 - Dynamic recipient filtering
 - Email template management
-- Report generation
+- Report generation and exporting
 - Windows desktop application
 
 ## 1. Download and Installation
 
-The Windows desktop application installer is included directly in this GitHub repository.
-
-1. Open the **Windows Installer** file in this repository.
-2. Select **Download raw file** to download the installer.
-3. Run the downloaded `E-merge-D-Setup-1.0.0.exe` file.
-4. Follow the installation instructions.
-5. Once installation is complete, launch E-merge-D from the desktop shortcut or Windows Start menu.
-6. Sign in with your Microsoft account to begin using the application.
-
-The installed desktop application provides an alternative to the web version, allowing users to access E-merge-D directly from Windows without manually opening the website.
+The Windows desktop application can be built and installed directly from the source code provided in this repository.
 
 ### System Requirements
 
 - Windows 10 or Windows 11 (64-bit)
+- Node.js 20 or later
+- npm
 - Active internet connection
 - Personal Microsoft account
-- Approximately 88 MB installer download
+
+### Installation Instructions
+
+1. Clone this repository or download it as a ZIP file by selecting **Code → Download ZIP**.
+2. Extract the ZIP file if applicable.
+3. Open the project directory.
+4. Double-click `BUILD_WINDOWS_INSTALLER.bat` to build the Windows installer.
+5. Wait for the build process to complete.
+6. Open the generated `release` folder.
+7. Run `E-merge-D-Setup-1.0.0.exe`.
+8. Follow the installation instructions.
+9. Launch E-merge-D from the desktop shortcut or Windows Start menu.
+
+The installed desktop application provides an alternative to the web version, allowing users to access E-merge-D directly from Windows.
+
+### Alternative Build Method
+
+Alternatively, open a terminal in the project directory and run:
+
+```bash
+npm install
+npm run build:windows
+```
+
+The generated Windows installer will be available in the `release` directory.
+
+### Web Version
+
+Users who prefer not to install the desktop application can access E-merge-D directly through their browser:
+
+https://ifb398.vercel.app
 
 ## 2. Microsoft Sign-In
 
@@ -55,31 +78,12 @@ The installed desktop application provides an alternative to the web version, al
 
 **Note:** QUT Microsoft accounts are currently unsupported because IT administrator approval is required.
 
-## 3. Building from Source
-
-The Electron desktop application source code is included in this repository.
-
-### Prerequisites
-
-- Node.js 20 or later
-- npm
-
-To build the Windows installer, run `BUILD_WINDOWS_INSTALLER.bat` from the desktop project directory.
-
-Alternatively, open a terminal in the project directory and execute:
-
-```bash
-npm install
-npm run build:windows
-```
-
-The generated Windows installer will be available in the `release` directory.
-
-## 4. Technologies Used
+## 3. Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | React | Frontend development |
+| JavaScript | Application logic |
 | Vite | Development and build tooling |
 | Electron | Windows desktop application |
 | electron-builder | Application packaging |
@@ -89,41 +93,58 @@ The generated Windows installer will be available in the `release` directory.
 | Vercel | Web application deployment |
 | Git and GitHub | Version control and collaboration |
 
-### Authentication Configuration
+## 4. Repository Structure
 
-The desktop application uses the following local address:
+```text
+E-merge-D/
+├── electron/
+├── public/
+├── src/
+├── workflows/
+├── .gitignore
+├── BUILD_WINDOWS_INSTALLER.bat
+├── DESKTOP_SETUP.md
+├── README.md
+├── eslint.config.js
+├── index.html
+├── package-lock.json
+├── package.json
+└── vite.config.js
+```
 
-`http://localhost:4280`
+- `electron/` — Electron desktop application files.
+- `public/` — Public application assets.
+- `src/` — Application source code.
+- `workflows/` — Project workflow files.
+- `BUILD_WINDOWS_INSTALLER.bat` — Automated Windows installer build script.
+- `DESKTOP_SETUP.md` — Additional desktop application setup documentation.
+- `package.json` — Project dependencies and build scripts.
+- `vite.config.js` — Vite configuration.
 
-This address must be registered as an authorised redirect URI within the Microsoft Entra application registration for authentication to function correctly.
+## 5. Authentication Configuration
 
-## 5. Troubleshooting
+The desktop application uses the following local application address:
+
+```text
+http://localhost:4280
+```
+
+This address must be registered as an authorised redirect URI within the Microsoft Entra application registration for Microsoft authentication to function correctly.
+
+## 6. Troubleshooting
 
 | Issue | Suggested Solution |
 |---|---|
-| Installer does not open | Verify the download source and Windows security settings. |
+| Build script fails | Ensure Node.js and npm are installed correctly. |
+| Dependencies fail to install | Open a terminal in the project directory and rerun `npm install`. |
+| Installer cannot be located | Check the generated `release` directory after the build completes. |
 | Windows SmartScreen warning | Verify the authenticity of the installer before proceeding. |
 | Application does not launch | Restart the computer or reinstall the application. |
-| Microsoft sign-in fails | Ensure you are using a personal Microsoft account rather than a QUT account. |
+| Microsoft sign-in fails | Ensure you are using a supported personal Microsoft account. |
 | Authentication does not complete | Keep the application open and retry authentication. |
-| Email drafts do not appear | Check the Outlook Drafts folder of the authenticated account. |
-| Build fails | Ensure Node.js and npm are installed, then rerun `npm install`. |
+| Email drafts do not appear | Check the Outlook Drafts folder of the authenticated Microsoft account. |
 
-## 6. Project Links
-
-- [Live Web Application](https://ifb398.vercel.app)
-- [Original Project Repository](https://github.com/1502Ayush/ifb398)
-- **Windows Desktop Installer:** Available directly in this repository.
-
-## 7. Project Background
-
-E-merge-D was developed as part of the Queensland University of Technology Computer Science capstone project in 2026.
-
-The project focuses on simplifying personalised email creation through spreadsheet processing, recipient data validation, automated draft generation and Microsoft Outlook integration.
-
-The Electron-based Windows desktop application provides an alternative to the primary web application, offering users a dedicated desktop experience.
-
-## 8. My Contributions
+## 7. My Contributions
 
 My individual contributions to the E-merge-D project included:
 
@@ -132,10 +153,28 @@ My individual contributions to the E-merge-D project included:
 - Developing report generation and export functionality.
 - Integrating features developed by other team members.
 - Resolving Git merge conflicts and application compatibility issues.
-- Troubleshooting and testing integrated application functionality.
+- Investigating and resolving software bugs.
+- Testing integrated application functionality.
 - Deploying application updates through Vercel.
 
 Through this project, I gained practical experience in collaborative software development, API integration, version control, debugging, testing and application deployment.
+
+The project also strengthened my ability to take ownership of technical problems, collaborate with other developers and deliver functional software within project deadlines.
+
+## 8. Project Background
+
+E-merge-D was developed as part of the Queensland University of Technology Computer Science capstone project in 2026.
+
+The project focuses on simplifying personalised email creation through spreadsheet processing, recipient data validation, automated draft generation and Microsoft Outlook integration.
+
+The primary web application is hosted on Vercel, while the Electron-based Windows desktop application provides an alternative way for users to access the software.
+
+## 9. Project Links
+
+- [Live Web Application](https://ifb398.vercel.app)
+- [Original Project Repository](https://github.com/1502Ayush/ifb398)
+- [Desktop Setup Documentation](./DESKTOP_SETUP.md)
+- [Windows Installer Build Script](./BUILD_WINDOWS_INSTALLER.bat)
 
 ## Acknowledgements
 
